@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JianCSS v2 - 组件展示</title>
+  <link rel="stylesheet" href="jian.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="jian.js"></script>
+  <style>
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 1240px; margin: 0 auto; padding: 24px; }
+    .hero-title { font-size: 2rem; margin: 0 0 8px; }
+    .hero-desc { margin: 0; color: var(--gray); }
+    .section-title { margin: 32px 0 16px; font-size: 1.1rem; color: var(--text); display:flex; align-items:center; gap:8px; }
+    .section-title:first-of-type { margin-top: 8px; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .demo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .demo-stack { display: flex; flex-direction: column; gap: 16px; }
+    .muted { color: var(--gray); }
+    .code-inline { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; padding: 2px 6px; border-radius: 4px; background: var(--bg-secondary); border: var(--border); }
+    pre.demo-code { margin: 0; padding: 12px 16px; overflow: auto; background: var(--bg-secondary); border-top: var(--border); font-size: 12px; line-height: 1.6; }
+    pre.demo-code code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Hero -->
+    <div class="card mb16">
+      <div class="card-body flex justify-between items-center flex-wrap gap16">
+        <div>
+          <span class="badge bg-theme">v2</span>
+          <h1 class="hero-title mt8">JianCSS 组件展示</h1>
+          <p class="hero-desc">轻量 CSS 组件库：主题色、暗色模式、表单、表格、弹窗、侧栏、PJAX 等。以下示例尽量覆盖主要组件与常用状态。</p>
+        </div>
+        <div class="flex gap8 flex-wrap">
+          <a class="btn bg-theme" href="examples/index.html"><i class="bi bi-box-arrow-up-right"></i> 后台测试站点</a>
+          <a class="btn" href="installer.html"><i class="bi bi-download"></i> 安装 / 引入</a>
+          <button class="btn" onclick="Jian.Theme.toggle()"><i class="bi bi-moon-stars"></i> 切换主题</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert alert-info mb16">
+      <i class="bi bi-info-circle"></i>
+      提示：主操作按钮使用 <span class="code-inline">bg-theme</span> 跟随主题色；图标使用 Bootstrap Icons；本页同时可测试暗色模式与主题色。
+    </div>
+
+    <!-- Buttons -->
+    <h2 class="section-title"><i class="bi bi-square"></i> Button 按钮</h2>
+    <div class="card mb16">
+      <div class="card-body demo-stack">
+        <div>
+          <div class="muted mb8">基础颜色 / 语义</div>
+          <div class="demo-row">
+            <button class="btn">默认</button>
+            <button class="btn bg-theme">主题色</button>
+            <button class="btn bg-blue">蓝色</button>
+            <button class="btn bg-green">成功</button>
+            <button class="btn bg-red">危险</button>
+            <button class="btn bg-orange">警告</button>
+            <button class="btn bg-gray">次要</button>
+            <button class="btn bg-clear">透明</button>
+            <button class="btn" disabled>禁用</button>
+          </div>
+        </div>
+        <div>
+          <div class="muted mb8">尺寸 / 图标 / 按钮组</div>
+          <div class="demo-row">
+            <button class="btn bg-theme btn-sm">小按钮</button>
+            <button class="btn bg-theme">默认按钮</button>
+            <button class="btn bg-theme btn-lg">大按钮</button>
+            <button class="btn bg-theme"><i class="bi bi-plus-lg"></i> 新建</button>
+            <button class="btn bg-clear btn-icon" aria-label="设置"><i class="bi bi-gear"></i></button>
+            <button class="btn bg-clear btn-icon" aria-label="更多"><i class="bi bi-three-dots"></i></button>
+            <div class="btns">
+              <button class="btn">取消</button>
+              <button class="btn bg-theme">确定</button>
+              <button class="btn">更多</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <h2 class="section-title"><i class="bi bi-ui-checks"></i> Form 表单</h2>
+    <div class="demo-grid mb16">
+      <div class="card">
+        <div class="card-header">输入控件</div>
+        <div class="card-body">
+          <label class="form-label">文本输入</label>
+          <input type="text" class="input mb16" placeholder="请输入内容">
+          <label class="form-label">选择框</label>
+          <select class="input mb16">
+            <option>选项一</option>
+            <option>选项二</option>
+            <option>选项三</option>
+          </select>
+          <label class="form-label">文本域</label>
+          <textarea class="input" rows="4" placeholder="请输入描述"></textarea>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">选择 / 开关 / 评分</div>
+        <div class="card-body demo-stack">
+          <div class="demo-row">
+            <label class="flex items-center gap8"><input type="checkbox" checked> 复选项 A</label>
+            <label class="flex items-center gap8"><input type="checkbox"> 复选项 B</label>
+          </div>
+          <div class="demo-row">
+            <label class="flex items-center gap8"><input type="radio" name="r1" checked> 单选 A</label>
+            <label class="flex items-center gap8"><input type="radio" name="r1"> 单选 B</label>
+          </div>
+          <div class="demo-row">
+            <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+            <span class="muted">Switch 开关</span>
+          </div>
+          <div>
+            <div class="muted mb8">Rating 评分</div>
+            <div class="rating">
+              <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+              <input type="radio" id="star4" name="rating" value="4" checked><label for="star4">★</label>
+              <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+              <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+              <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dropdown / Navigation -->
+    <h2 class="section-title"><i class="bi bi-menu-button"></i> Dropdown / 导航</h2>
+    <div class="demo-grid mb16">
+      <div class="card">
+        <div class="card-header">Dropdown 下拉菜单</div>
+        <div class="card-body">
+          <div class="demo-row mb16">
+            <div class="dropdown">
+              <button class="btn">点击下拉 <i class="bi bi-chevron-down"></i></button>
+              <div class="dropdown-content">
+                <a href="javascript:void(0)" class="dropdown-item" onclick="Jian.Toast&&Jian.Toast('编辑（示例）')"><i class="bi bi-pencil"></i> 编辑</a>
+                <a href="javascript:void(0)" class="dropdown-item" onclick="Jian.Toast&&Jian.Toast('复制（示例）')"><i class="bi bi-copy"></i> 复制</a>
+                <div class="dropdown-divider"></div>
+                <a href="javascript:void(0)" class="dropdown-item danger" onclick="Jian.Toast&&Jian.Toast('删除（示例）','error')"><i class="bi bi-trash"></i> 删除</a>
+              </div>
+            </div>
+
+            <div class="dropdown hover">
+              <button class="btn">Hover 下拉 <i class="bi bi-chevron-down"></i></button>
+              <div class="dropdown-content">
+                <a href="javascript:void(0)" class="dropdown-item">个人中心</a>
+                <a href="javascript:void(0)" class="dropdown-item">设置</a>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-submenu hover">
+                  <a href="javascript:void(0)" class="dropdown-item"><span>更多操作</span><i class="bi bi-chevron-right"></i></a>
+                  <div class="dropdown-content">
+                    <a href="javascript:void(0)" class="dropdown-item">导出</a>
+                    <a href="javascript:void(0)" class="dropdown-item">分享</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="muted mb0" style="font-size:13px;">支持点击/hover、嵌套子菜单、手动分隔线 <span class="code-inline">.dropdown-divider</span>、危险项 <span class="code-inline">.danger</span>、触屏打开。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Breadcrumb / Pagination</div>
+        <div class="card-body demo-stack">
+          <div>
+            <div class="muted mb8">面包屑</div>
+            <ul class="breadcrumb">
+              <li class="breadcrumb-item"><a href="javascript:void(0)">首页</a></li>
+              <li class="breadcrumb-item"><a href="javascript:void(0)">订单</a></li>
+              <li class="breadcrumb-item">详情</li>
+            </ul>
+          </div>
+          <div>
+            <div class="muted mb8">分页</div>
+            <ul class="pagination">
+              <li class="page-item"><a class="page-link" href="javascript:void(0)">上一页</a></li>
+              <li class="page-item"><a class="page-link" href="javascript:void(0)">1</a></li>
+              <li class="page-item active"><a class="page-link" href="javascript:void(0)">2</a></li>
+              <li class="page-item"><a class="page-link" href="javascript:void(0)">3</a></li>
+              <li class="page-item"><a class="page-link" href="javascript:void(0)">下一页</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data display -->
+    <h2 class="section-title"><i class="bi bi-table"></i> Table 表格</h2>
+    <div class="card mb16">
+      <div class="card-header">基础表格（支持横向滚动 / 操作列居中）</div>
+      <div class="card-body p0">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>状态</th>
+              <th>负责人</th>
+              <th>更新时间</th>
+              <th>进度</th>
+              <th class="col-actions">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>JianCSS v2 文档</td>
+              <td><span class="badge bg-green">进行中</span></td>
+              <td>张三</td>
+              <td>2026-04-10</td>
+              <td><div class="progress" style="min-width:120px;"><div class="progress-bar bg-theme" style="width:72%"></div></div></td>
+              <td class="col-actions"><button class="btn bg-clear btn-xs" onclick="Jian.Toast&&Jian.Toast('查看详情（示例）')">查看</button></td>
+            </tr>
+            <tr>
+              <td>后台测试站点</td>
+              <td><span class="badge bg-orange">待评审</span></td>
+              <td>李四</td>
+              <td>2026-04-09</td>
+              <td><div class="progress" style="min-width:120px;"><div class="progress-bar bg-orange" style="width:45%"></div></div></td>
+              <td class="col-actions"><button class="btn bg-clear btn-xs" onclick="Jian.Toast&&Jian.Toast('查看详情（示例）')">查看</button></td>
+            </tr>
+            <tr>
+              <td>组件整理</td>
+              <td><span class="badge bg-blue">已完成</span></td>
+              <td>王五</td>
+              <td>2026-04-08</td>
+              <td><div class="progress" style="min-width:120px;"><div class="progress-bar bg-green" style="width:100%"></div></div></td>
+              <td class="col-actions"><button class="btn bg-clear btn-xs" onclick="Jian.Toast&&Jian.Toast('查看详情（示例）')">查看</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mb16">
+      <div class="card-header">JS Table（分页/搜索/工具栏）</div>
+      <div class="card-body">
+        <div id="demo-table"></div>
+      </div>
+    </div>
+
+    <!-- Dialog -->
+    <h2 class="section-title"><i class="bi bi-window"></i> Dialog 弹窗</h2>
+    <div class="card mb16">
+      <div class="card-body">
+        <div class="demo-row mb16">
+          <button class="btn bg-theme" onclick="openDemoDialog('normal')"><i class="bi bi-window"></i> 默认弹窗</button>
+          <button class="btn" onclick="openDemoDialog('docked')"><i class="bi bi-layout-sidebar-inset-reverse"></i> 右侧停靠</button>
+          <button class="btn" onclick="openDemoDialog('fullscreen')"><i class="bi bi-arrows-fullscreen"></i> 全屏</button>
+        </div>
+        <p class="muted mb0" style="font-size:13px;">支持全屏/右侧停靠/关闭，取消可清空输入，关闭保留内容；默认模式可在设置页配置。</p>
+      </div>
+    </div>
+
+    <dialog id="demo-dialog" class="dialog dialog-md" data-dialog-closable="true" data-dialog-fullscreenable="true" data-dialog-dockable="true">
+      <div class="dialog-header">
+        <h3 class="dialog-title m0">示例弹窗</h3>
+        <button class="btn bg-clear btn-icon" data-dialog-action="close" aria-label="关闭"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="dialog-body">
+        <p class="mt0 muted">Dialog 使用原生 <span class="code-inline">&lt;dialog&gt;</span>，由 Jian.Dialog 增强。</p>
+        <label class="form-label">名称</label>
+        <input type="text" class="input mb16" placeholder="输入名称">
+        <label class="form-label">备注</label>
+        <textarea class="input" rows="3" placeholder="输入备注"></textarea>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn" data-dialog-action="cancel">取消</button>
+        <button class="btn bg-theme" onclick="Jian.Toast&&Jian.Toast('已保存（示例）','success');document.getElementById('demo-dialog').close()">保存</button>
+      </div>
+    </dialog>
+
+    <!-- Feedback -->
+    <h2 class="section-title"><i class="bi bi-bell"></i> 反馈组件</h2>
+    <div class="demo-grid mb16">
+      <div class="card">
+        <div class="card-header">Alert / Badge / Toast</div>
+        <div class="card-body demo-stack">
+          <div class="alert alert-success mb0"><i class="bi bi-check-circle"></i> 操作成功提示（alert-success）</div>
+          <div class="alert alert-warning mb0"><i class="bi bi-exclamation-triangle"></i> 警告提示（alert-warning）</div>
+          <div class="alert alert-error mb0"><i class="bi bi-x-circle"></i> 错误提示（alert-error）</div>
+          <div class="demo-row">
+            <span class="badge bg-theme">主题</span>
+            <span class="badge bg-green">成功</span>
+            <span class="badge bg-orange">待处理</span>
+            <span class="badge bg-red">错误</span>
+            <span class="badge bg-gray">默认</span>
+          </div>
+          <div class="demo-row">
+            <button class="btn" onclick="Jian.Toast&&Jian.Toast('操作成功','success')">成功 Toast</button>
+            <button class="btn" onclick="Jian.Toast&&Jian.Toast('出现错误','error')">错误 Toast</button>
+            <button class="btn" onclick="Jian.Toast&&Jian.Toast('提示信息','info')">信息 Toast</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Progress / Spinner / Skeleton</div>
+        <div class="card-body demo-stack">
+          <div>
+            <div class="flex justify-between mb8"><span class="muted">主题色进度</span><span class="muted">68%</span></div>
+            <div class="progress"><div class="progress-bar bg-theme" style="width:68%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb8"><span class="muted">成功进度</span><span class="muted">100%</span></div>
+            <div class="progress"><div class="progress-bar bg-green" style="width:100%"></div></div>
+          </div>
+          <div class="demo-row">
+            <span class="muted"><i class="bi bi-arrow-repeat"></i> 加载中（示例）</span>
+          </div>
+          <div class="skeleton">
+            <div class="skeleton-line" style="width: 100%;"></div>
+            <div class="skeleton-line" style="width: 85%;"></div>
+            <div class="skeleton-line" style="width: 60%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Display -->
+    <h2 class="section-title"><i class="bi bi-layout-text-window"></i> 展示组件</h2>
+    <div class="demo-grid mb16">
+      <div class="card">
+        <div class="card-header">Card / Avatar</div>
+        <div class="card-body">
+          <div class="flex items-center gap16 mb16">
+            <div class="avatar">A</div>
+            <div class="avatar bg-theme">J</div>
+            <div class="avatar bg-green"><i class="bi bi-check"></i></div>
+            <div>
+              <div style="font-weight:600;">卡片与头像</div>
+              <div class="muted" style="font-size:13px;">用于信息展示、列表和用户标识。</div>
+            </div>
+          </div>
+          <div class="card" style="box-shadow:none;">
+            <div class="card-header">嵌套卡片</div>
+            <div class="card-body">卡片支持 header / body / footer 结构。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Tabs / Collapse</div>
+        <div class="card-body">
+          <div class="tabs">
+            <div class="tab active" onclick="switchDemoTab(event, 'tab-a')">标签 A</div>
+            <div class="tab" onclick="switchDemoTab(event, 'tab-b')">标签 B</div>
+            <div class="tab" onclick="switchDemoTab(event, 'tab-c')">标签 C</div>
+          </div>
+          <div id="tab-a" class="tab-content active">这是标签 A 的内容。</div>
+          <div id="tab-b" class="tab-content">这是标签 B 的内容。</div>
+          <div id="tab-c" class="tab-content">这是标签 C 的内容。</div>
+
+          <div class="collapse mt16 active" id="demo-collapse">
+            <div class="collapse-header" onclick="this.parentElement.classList.toggle('active')">
+              <span>折叠面板（点击展开）</span>
+              <i class="bi bi-chevron-down"></i>
+            </div>
+            <div class="collapse-content">这里是折叠内容，可用于 FAQ 或设置项。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-grid mb16">
+      <div class="card">
+        <div class="card-header">Steps 步骤条</div>
+        <div class="card-body">
+          <div class="steps">
+            <div class="step completed">
+              <div class="step-number"><i class="bi bi-check"></i></div>
+              <div>创建</div>
+            </div>
+            <div class="step active">
+              <div class="step-number">2</div>
+              <div>处理</div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div>完成</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Timeline 时间线</div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot bg-green"></div>
+              <div class="timeline-content">
+                <h5 class="timeline-title">订单已创建</h5>
+                <p class="timeline-meta">2026-04-10 09:30</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot bg-blue"></div>
+              <div class="timeline-content">
+                <h5 class="timeline-title">处理中</h5>
+                <p class="timeline-meta">2026-04-10 10:15</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot bg-gray"></div>
+              <div class="timeline-content">
+                <h5 class="timeline-title">等待完成</h5>
+                <p class="timeline-meta">预计今天</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Theme -->
+    <h2 class="section-title"><i class="bi bi-palette"></i> 主题与模式</h2>
+    <div class="card mb16">
+      <div class="card-body demo-stack">
+        <div>
+          <div class="muted mb8">模式</div>
+          <div class="demo-row">
+            <button class="btn" onclick="Jian.Theme.setMode('light')"><i class="bi bi-sun"></i> 浅色</button>
+            <button class="btn" onclick="Jian.Theme.setMode('dark')"><i class="bi bi-moon-stars"></i> 深色</button>
+            <button class="btn" onclick="Jian.Theme.setMode('auto')"><i class="bi bi-circle-half"></i> 跟随系统</button>
+          </div>
+        </div>
+        <div>
+          <div class="muted mb8">主题色（默认颜色选择器组件：横向换行）</div>
+          <div class="theme-color-picker">
+            <button class="theme-color-option" data-color="#3b82f6" style="background:#3b82f6" onclick="Jian.Theme.setColor('#3b82f6','#ffffff')" title="蓝色"></button>
+            <button class="theme-color-option" data-color="#6366f1" style="background:#6366f1" onclick="Jian.Theme.setColor('#6366f1','#ffffff')" title="靛蓝"></button>
+            <button class="theme-color-option" data-color="#a855f7" style="background:#a855f7" onclick="Jian.Theme.setColor('#a855f7','#ffffff')" title="紫色"></button>
+            <button class="theme-color-option" data-color="#ec4899" style="background:#ec4899" onclick="Jian.Theme.setColor('#ec4899','#ffffff')" title="粉色"></button>
+            <button class="theme-color-option" data-color="#ef4444" style="background:#ef4444" onclick="Jian.Theme.setColor('#ef4444','#ffffff')" title="红色"></button>
+            <button class="theme-color-option" data-color="#f97316" style="background:#f97316" onclick="Jian.Theme.setColor('#f97316','#ffffff')" title="橙色"></button>
+            <button class="theme-color-option" data-color="#ffbf00" style="background:#ffbf00" onclick="Jian.Theme.setColor('#ffbf00','#1f2937')" title="黄色"></button>
+            <button class="theme-color-option" data-color="#31c48d" style="background:#31c48d" onclick="Jian.Theme.setColor('#31c48d','#ffffff')" title="绿色"></button>
+            <button class="theme-color-option" data-color="#06b6d4" style="background:#06b6d4" onclick="Jian.Theme.setColor('#06b6d4','#ffffff')" title="青色"></button>
+            <button class="theme-color-option" data-color="#39C5BB" style="background:#39C5BB" onclick="Jian.Theme.setColor('#39C5BB','#ffffff')" title="Miku"></button>
+            <button class="theme-color-option" data-color="#6b7280" style="background:#6b7280" onclick="Jian.Theme.setColor('#6b7280','#ffffff')" title="灰色"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Misc -->
+    <h2 class="section-title"><i class="bi bi-collection"></i> 其他组件</h2>
+    <div class="demo-grid mb16">
+      <div class="card">
+        <div class="card-header">Segmented 分段选择</div>
+        <div class="card-body demo-stack">
+          <div class="segmented">
+            <button class="segmented-item active">按天</button>
+            <button class="segmented-item">按周</button>
+            <button class="segmented-item">按月</button>
+          </div>
+          <p class="muted mb0" style="font-size:13px;">用于紧凑的选项切换，支持点击选中状态。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">Tooltip / 小提示</div>
+        <div class="card-body">
+          <div class="demo-row">
+            <button class="btn" data-tooltip="这是一个 tooltip 提示">悬停查看 Tooltip</button>
+            <span class="muted" style="font-size:13px;">使用 <span class="code-inline">data-tooltip</span> 属性。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt16">
+      <div class="card-body flex justify-between items-center flex-wrap gap16">
+        <span class="muted">JianCSS v2 · 组件展示</span>
+        <div class="flex gap8 flex-wrap">
+          <a class="btn btn-sm" href="installer.html">安装 / 引入</a>
+          <a class="btn btn-sm bg-theme" href="examples/index.html">后台测试站点</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openDemoDialog(mode) {
+      var d = document.getElementById('demo-dialog');
+      d.setAttribute('data-dialog-mode', mode || 'normal');
+      d.showModal();
+    }
+
+    function switchDemoTab(e, id) {
+      var tabs = e.currentTarget.parentElement.querySelectorAll('.tab');
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      e.currentTarget.classList.add('active');
+      ['tab-a','tab-b','tab-c'].forEach(function(k){
+        var el = document.getElementById(k);
+        if (el) el.classList.toggle('active', k === id);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      if (!window.Jian || !Jian.Table) return;
+      new Jian.Table('#demo-table', {
+        columns: [
+          { key: 'id', title: 'ID', width: '80px' },
+          { key: 'name', title: '名称' },
+          { key: 'status', title: '状态', render: function(v){
+            var map = { '已完成':'green', '进行中':'blue', '待处理':'orange' };
+            return '<span class="badge bg-' + (map[v] || 'gray') + '">' + v + '</span>';
+          }},
+          { key: 'owner', title: '负责人' },
+          { key: 'actions', title: '操作', render: function(_, row){
+            return '<button class="btn bg-clear btn-xs" onclick="Jian.Toast&&Jian.Toast(\'查看：' + row.name + '\')">查看</button>';
+          }}
+        ],
+        data: [
+          { id: 1, name: '组件文档', status: '进行中', owner: '张三' },
+          { id: 2, name: '测试站点', status: '已完成', owner: '李四' },
+          { id: 3, name: '主题系统', status: '进行中', owner: '王五' },
+          { id: 4, name: '表格滚动', status: '待处理', owner: '赵六' },
+          { id: 5, name: '弹窗增强', status: '已完成', owner: '钱七' }
+        ],
+        pagination: { pageSize: 5 },
+        toolbar: { search: { placeholder: '搜索名称...' } }
+      });
+    });
+  </script>
+</body>
+</html>

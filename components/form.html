@@ -1,0 +1,111 @@
+<!-- 表单组件 - 可复用片段 -->
+
+<!-- 基础输入框 -->
+<input type="text" class="input" placeholder="输入框">
+<input type="text" class="input border-clear" placeholder="无边框输入框">
+<input type="text" class="input-line" placeholder="下划线输入框">
+
+<!-- 选择框 -->
+<select class="select">
+    <option>请选择...</option>
+    <option>选项1</option>
+    <option>选项2</option>
+</select>
+
+<!-- 复选框 -->
+<label class="flex items-center gap8">
+    <input type="checkbox">
+    <span>选项</span>
+</label>
+
+<!-- 单选框 -->
+<label class="flex items-center gap8">
+    <input type="radio" name="radio">
+    <span>选项</span>
+</label>
+
+<!-- 滑块 -->
+<input type="range" min="0" max="100" value="50">
+
+<!-- 组合示例：登录表单 -->
+<div class="card" style="max-width: 400px; margin: 0 auto;">
+    <div class="card-header">
+        <h3>用户登录</h3>
+    </div>
+    <div class="card-body">
+        <div class="mb16">
+            <label class="block mb8">用户名</label>
+            <input type="text" class="input" placeholder="请输入用户名">
+        </div>
+        <div class="mb16">
+            <label class="block mb8">密码</label>
+            <input type="password" class="input" placeholder="请输入密码">
+        </div>
+        <div class="flex justify-between items-center mb16">
+            <label class="flex items-center gap8">
+                <input type="checkbox">
+                <span>记住我</span>
+            </label>
+            <a href="#">忘记密码？</a>
+        </div>
+        <button class="btn bg-blue w-full">登录</button>
+    </div>
+</div>
+
+<!-- 组合示例：搜索表单 -->
+<div class="card">
+    <div class="card-body">
+        <div class="grid gap16">
+            <div class="col8">
+                <label class="block mb8">关键词</label>
+                <input type="text" class="input" placeholder="搜索关键词">
+            </div>
+            <div class="col8">
+                <label class="block mb8">分类</label>
+                <select class="select">
+                    <option>全部分类</option>
+                    <option>分类1</option>
+                    <option>分类2</option>
+                </select>
+            </div>
+            <div class="col8 flex items-end">
+                <div class="btns w-full">
+                    <button class="btn bg-blue">搜索</button>
+                    <button class="btn">重置</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 组合示例：注册表单 -->
+<div class="card" style="max-width: 500px;">
+    <div class="card-header">
+        <h3>用户注册</h3>
+    </div>
+    <div class="card-body">
+        <div class="mb16">
+            <label class="block mb8">用户名 <span class="text-red">*</span></label>
+            <input type="text" class="input" placeholder="请输入用户名" required>
+        </div>
+        <div class="mb16">
+            <label class="block mb8">邮箱 <span class="text-red">*</span></label>
+            <input type="email" class="input" placeholder="请输入邮箱" required>
+        </div>
+        <div class="mb16">
+            <label class="block mb8">密码 <span class="text-red">*</span></label>
+            <input type="password" class="input" placeholder="请输入密码" required>
+        </div>
+        <div class="mb16">
+            <label class="block mb8">确认密码 <span class="text-red">*</span></label>
+            <input type="password" class="input" placeholder="请再次输入密码" required>
+        </div>
+        <div class="mb16">
+            <label class="flex items-center gap8">
+                <input type="checkbox" required>
+                <span>我已阅读并同意<a href="#">用户协议</a></span>
+            </label>
+        </div>
+        <button class="btn bg-blue w-full">注册</button>
+    </div>
+</div>

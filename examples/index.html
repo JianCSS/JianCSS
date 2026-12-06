@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>控制台 - JianCSS</title>
+  <link rel="stylesheet" href="../jian.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-markup.min.js"></script>
+  <script src="../jian.js"></script>
+</head>
+<body>
+  <aside class="sidebar expanded">
+    <div class="sidebar-header">
+      <div class="sidebar-icon"><i class="bi bi-hexagon-fill text-blue"></i></div>
+      <span class="logo-text">JianCSS</span>
+      <button class="btn bg-clear btn-icon sidebar-close-btn" id="sidebar-close" aria-label="关闭侧栏" title="关闭"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <nav class="sidebar-nav">
+      <li class="sidebar-nav-item"><a href="index.html" class="active" data-tooltip="首页"><i class="bi bi-speedometer2 sidebar-nav-icon"></i><span class="sidebar-nav-text">首页</span></a></li>
+      <li class="sidebar-nav-item has-sub">
+        <a href="javascript:void(0)" onclick="if(document.querySelector('.sidebar')?.dataset.mode==='grouped')return; this.parentElement.classList.toggle('open')" data-tooltip="人力"><i class="bi bi-people sidebar-nav-icon"></i><span class="sidebar-nav-text">人力</span><i class="bi bi-chevron-right sidebar-nav-arrow"></i></a>
+        <ul class="sidebar-submenu" data-title="人力">
+          <li class="sidebar-nav-item"><a href="hr-employee.html" data-tooltip="员工管理"><i class="bi bi-person-badge sidebar-nav-icon"></i><span class="sidebar-nav-text">员工管理</span></a></li>
+          <li class="sidebar-nav-item"><a href="hr-attendance.html" data-tooltip="考勤管理"><i class="bi bi-clock-history sidebar-nav-icon"></i><span class="sidebar-nav-text">考勤管理</span></a></li>
+        </ul>
+      </li>
+      <li class="sidebar-nav-item has-sub">
+        <a href="javascript:void(0)" onclick="if(document.querySelector('.sidebar')?.dataset.mode==='grouped')return; this.parentElement.classList.toggle('open')" data-tooltip="财务"><i class="bi bi-cash-coin sidebar-nav-icon"></i><span class="sidebar-nav-text">财务</span><i class="bi bi-chevron-right sidebar-nav-arrow"></i></a>
+        <ul class="sidebar-submenu" data-title="财务">
+          <li class="sidebar-nav-item"><a href="finance-overview.html" data-tooltip="财务概览"><i class="bi bi-pie-chart sidebar-nav-icon"></i><span class="sidebar-nav-text">财务概览</span></a></li>
+          <li class="sidebar-nav-item"><a href="finance-budget.html" data-tooltip="预算管理"><i class="bi bi-wallet2 sidebar-nav-icon"></i><span class="sidebar-nav-text">预算管理</span></a></li>
+          <li class="sidebar-nav-item"><a href="finance-report.html" data-tooltip="财务报表"><i class="bi bi-file-earmark-bar-graph sidebar-nav-icon"></i><span class="sidebar-nav-text">财务报表</span></a></li>
+        </ul>
+      </li>
+      <li class="sidebar-nav-item has-sub">
+        <a href="javascript:void(0)" onclick="if(document.querySelector('.sidebar')?.dataset.mode==='grouped')return; this.parentElement.classList.toggle('open')" data-tooltip="销售"><i class="bi bi-cart sidebar-nav-icon"></i><span class="sidebar-nav-text">销售</span><i class="bi bi-chevron-right sidebar-nav-arrow"></i></a>
+        <ul class="sidebar-submenu" data-title="销售">
+          <li class="sidebar-nav-item"><a href="sale-order.html" data-tooltip="订单管理"><i class="bi bi-receipt sidebar-nav-icon"></i><span class="sidebar-nav-text">订单管理</span></a></li>
+          <li class="sidebar-nav-item"><a href="sale-customer.html" data-tooltip="客户管理"><i class="bi bi-people sidebar-nav-icon"></i><span class="sidebar-nav-text">客户管理</span></a></li>
+        </ul>
+      </li>
+      <li class="sidebar-nav-item has-sub">
+        <a href="javascript:void(0)" onclick="if(document.querySelector('.sidebar')?.dataset.mode==='grouped')return; this.parentElement.classList.toggle('open')" data-tooltip="产品"><i class="bi bi-box-seam sidebar-nav-icon"></i><span class="sidebar-nav-text">产品</span><i class="bi bi-chevron-right sidebar-nav-arrow"></i></a>
+        <ul class="sidebar-submenu" data-title="产品">
+          <li class="sidebar-nav-item"><a href="product-roadmap.html" data-tooltip="产品路线图"><i class="bi bi-map sidebar-nav-icon"></i><span class="sidebar-nav-text">产品路线图</span></a></li>
+          <li class="sidebar-nav-item"><a href="product-requirement.html" data-tooltip="需求池"><i class="bi bi-list-check sidebar-nav-icon"></i><span class="sidebar-nav-text">需求池</span></a></li>
+          <li class="sidebar-nav-item"><a href="product-iteration.html" data-tooltip="迭代管理"><i class="bi bi-arrow-repeat sidebar-nav-icon"></i><span class="sidebar-nav-text">迭代管理</span></a></li>
+        </ul>
+      </li>
+      <li class="sidebar-nav-item has-sub">
+        <a href="javascript:void(0)" onclick="if(document.querySelector('.sidebar')?.dataset.mode==='grouped')return; this.parentElement.classList.toggle('open')" data-tooltip="流程"><i class="bi bi-diagram-3 sidebar-nav-icon"></i><span class="sidebar-nav-text">流程</span><i class="bi bi-chevron-right sidebar-nav-arrow"></i></a>
+        <ul class="sidebar-submenu" data-title="流程">
+          <li class="sidebar-nav-item"><a href="flow-progress.html" data-tooltip="进度跟踪"><i class="bi bi-kanban sidebar-nav-icon"></i><span class="sidebar-nav-text">进度跟踪</span></a></li>
+          <li class="sidebar-nav-item"><a href="flow-ticket.html" data-tooltip="工单管理"><i class="bi bi-ticket-perforated sidebar-nav-icon"></i><span class="sidebar-nav-text">工单管理</span></a></li>
+        </ul>
+      </li>
+      <li class="sidebar-nav-item has-sub">
+        <a href="javascript:void(0)" onclick="if(document.querySelector('.sidebar')?.dataset.mode==='grouped')return; this.parentElement.classList.toggle('open')" data-tooltip="KPI"><i class="bi bi-bullseye sidebar-nav-icon"></i><span class="sidebar-nav-text">KPI</span><i class="bi bi-chevron-right sidebar-nav-arrow"></i></a>
+        <ul class="sidebar-submenu" data-title="KPI">
+          <li class="sidebar-nav-item"><a href="kpi-overview.html" data-tooltip="绩效总览"><i class="bi bi-graph-up sidebar-nav-icon"></i><span class="sidebar-nav-text">绩效总览</span></a></li>
+          <li class="sidebar-nav-item"><a href="kpi-target.html" data-tooltip="目标管理"><i class="bi bi-bullseye sidebar-nav-icon"></i><span class="sidebar-nav-text">目标管理</span></a></li>
+          <li class="sidebar-nav-item"><a href="kpi-assess.html" data-tooltip="考核评估"><i class="bi bi-clipboard-data sidebar-nav-icon"></i><span class="sidebar-nav-text">考核评估</span></a></li>
+        </ul>
+      </li>
+      <li class="sidebar-nav-item has-sub">
+        <a href="javascript:void(0)" onclick="if(document.querySelector('.sidebar')?.dataset.mode==='grouped')return; this.parentElement.classList.toggle('open')" data-tooltip="OA"><i class="bi bi-calendar-check sidebar-nav-icon"></i><span class="sidebar-nav-text">OA</span><i class="bi bi-chevron-right sidebar-nav-arrow"></i></a>
+        <ul class="sidebar-submenu" data-title="OA">
+          <li class="sidebar-nav-item"><a href="oa-schedule.html" data-tooltip="日程安排"><i class="bi bi-calendar3 sidebar-nav-icon"></i><span class="sidebar-nav-text">日程安排</span></a></li>
+          <li class="sidebar-nav-item"><a href="oa-approval.html" data-tooltip="审批中心"><i class="bi bi-check2-square sidebar-nav-icon"></i><span class="sidebar-nav-text">审批中心</span></a></li>
+          <li class="sidebar-nav-item"><a href="oa-notice.html" data-tooltip="通知公告"><i class="bi bi-megaphone sidebar-nav-icon"></i><span class="sidebar-nav-text">通知公告</span></a></li>
+        </ul>
+      </li>
+      <li class="sidebar-nav-item has-sub">
+        <a href="javascript:void(0)" onclick="if(document.querySelector('.sidebar')?.dataset.mode==='grouped')return; this.parentElement.classList.toggle('open')" data-tooltip="数据"><i class="bi bi-bar-chart sidebar-nav-icon"></i><span class="sidebar-nav-text">数据</span><i class="bi bi-chevron-right sidebar-nav-arrow"></i></a>
+        <ul class="sidebar-submenu" data-title="数据">
+          <li class="sidebar-nav-item"><a href="data-report.html" data-tooltip="数据报表"><i class="bi bi-table sidebar-nav-icon"></i><span class="sidebar-nav-text">数据报表</span></a></li>
+        </ul>
+      </li>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar bg-blue">管</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">管理员</div>
+          <div class="sidebar-user-role">超级管理员</div>
+        </div>
+        <div class="dropdown sidebar-user-more">
+          <button class="btn bg-clear btn-icon-sm" title="更多">
+            <i class="bi bi-three-dots-vertical"></i>
+          </button>
+          <div class="dropdown-content dropdown-content-up">
+            <a href="settings.html" class="dropdown-item"><i class="bi bi-gear"></i> 设置</a>
+            <a href="javascript:void(0)" class="dropdown-item"><i class="bi bi-person"></i> 个人资料</a>
+            <div class="dropdown-divider"></div>
+            <a href="javascript:void(0)" class="dropdown-item danger"><i class="bi bi-box-arrow-right"></i> 退出登录</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <header class="main-header">
+    <div class="flex items-center gap16">
+      <button class="btn bg-clear btn-icon" id="sidebar-toggle" aria-label="切换侧栏" title="展开/收起侧栏"><i class="bi bi-layout-sidebar"></i></button>
+      <ul class="breadcrumb m0">
+        <li class="breadcrumb-item"><a href="index.html">首页</a></li>
+        
+        <li class="breadcrumb-item">控制台</li>
+      </ul>
+    </div>
+    <div class="flex items-center gap8">
+                        <div class="theme-control dropdown hover">
+        <button class="btn btn-icon" data-theme-toggle onclick="Jian.Theme.toggle()" title="切换主题">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+        <div class="theme-panel dropdown-content">
+          <div class="theme-panel-section">
+            <div class="theme-panel-label">亮暗色调整</div>
+            <div class="theme-mode-group">
+              <button class="theme-mode-btn" data-theme-mode="light" onclick="Jian.Theme.setMode('light')"><i class="bi bi-sun"></i><span>浅色</span></button>
+              <button class="theme-mode-btn" data-theme-mode="dark" onclick="Jian.Theme.setMode('dark')"><i class="bi bi-moon-stars"></i><span>深色</span></button>
+              <button class="theme-mode-btn" data-theme-mode="auto" onclick="Jian.Theme.setMode('auto')"><i class="bi bi-circle-half"></i><span>跟随系统</span></button>
+            </div>
+          </div>
+          <div class="theme-panel-section">
+            <div class="theme-panel-label">主题色</div>
+            <div class="theme-color-picker">
+              <button class="theme-color-option" data-color="#3b82f6" style="background:#3b82f6" onclick="Jian.Theme.setColor('#3b82f6', '#ffffff')" title="蓝色"></button>
+              <button class="theme-color-option" data-color="#6366f1" style="background:#6366f1" onclick="Jian.Theme.setColor('#6366f1', '#ffffff')" title="靛蓝"></button>
+              <button class="theme-color-option" data-color="#a855f7" style="background:#a855f7" onclick="Jian.Theme.setColor('#a855f7', '#ffffff')" title="紫色"></button>
+              <button class="theme-color-option" data-color="#ec4899" style="background:#ec4899" onclick="Jian.Theme.setColor('#ec4899', '#ffffff')" title="粉色"></button>
+              <button class="theme-color-option" data-color="#ef4444" style="background:#ef4444" onclick="Jian.Theme.setColor('#ef4444', '#ffffff')" title="红色"></button>
+              <button class="theme-color-option" data-color="#f97316" style="background:#f97316" onclick="Jian.Theme.setColor('#f97316', '#ffffff')" title="橙色"></button>
+              <button class="theme-color-option" data-color="#ffbf00" style="background:#ffbf00" onclick="Jian.Theme.setColor('#ffbf00', '#1f2937')" title="黄色"></button>
+              <button class="theme-color-option" data-color="#31c48d" style="background:#31c48d" onclick="Jian.Theme.setColor('#31c48d', '#ffffff')" title="绿色"></button>
+              <button class="theme-color-option" data-color="#06b6d4" style="background:#06b6d4" onclick="Jian.Theme.setColor('#06b6d4', '#ffffff')" title="青色"></button>
+              <button class="theme-color-option" data-color="#39C5BB" style="background:#39C5BB" onclick="Jian.Theme.setColor('#39C5BB', '#ffffff')" title="Miku"></button>
+              <button class="theme-color-option" data-color="#6b7280" style="background:#6b7280" onclick="Jian.Theme.setColor('#6b7280', '#ffffff')" title="灰色"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="text-gray">管理员</span>
+    </div>
+  </header>
+  <main class="main-content">
+    <div class="content-header">
+      <div>
+        <h1 class="page-title">工作台</h1>
+        <p class="text-gray mt8">欢迎回来，这里是今日概览与待办入口。</p>
+      </div>
+      <div class="flex gap8 flex-wrap">
+        <a class="btn bg-theme" href="oa-approval.html"><i class="bi bi-check2-square"></i> 处理审批</a>
+        <a class="btn" href="settings.html"><i class="bi bi-gear"></i> 系统设置</a>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="flex items-center justify-between mb16">
+            <span class="stat-label text-gray">待我审批</span>
+            <i class="bi bi-clipboard-check stat-icon text-orange"></i>
+          </div>
+          <div class="stat-value">8</div>
+          <div class="text-orange mt8 trend-text">3 条超过 24 小时</div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="flex items-center justify-between mb16">
+            <span class="stat-label text-gray">进行中项目</span>
+            <i class="bi bi-kanban stat-icon text-blue"></i>
+          </div>
+          <div class="stat-value">12</div>
+          <div class="text-green mt8 trend-text">本周完成 2 个里程碑</div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="flex items-center justify-between mb16">
+            <span class="stat-label text-gray">本月订单</span>
+            <i class="bi bi-bag-check stat-icon text-green"></i>
+          </div>
+          <div class="stat-value">¥128,400</div>
+          <div class="text-green mt8 trend-text">较上月 +12.5%</div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="flex items-center justify-between mb16">
+            <span class="stat-label text-gray">待处理工单</span>
+            <i class="bi bi-life-preserver stat-icon text-red"></i>
+          </div>
+          <div class="stat-value">5</div>
+          <div class="text-red mt8 trend-text">1 条高优先级</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row gap16">
+      <div class="col16">
+        <div class="card mb16">
+          <div class="card-header">
+            <span>待办事项</span>
+            <a class="btn bg-clear btn-xs" href="oa-approval.html">查看全部</a>
+          </div>
+          <div class="card-body p0">
+            <table class="table m0">
+              <thead>
+                <tr><th>事项</th><th style="width:120px">类型</th><th style="width:120px">截止</th><th style="width:100px" class="col-actions">操作</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>采购申请 #A-1024（办公设备）</td>
+                  <td><span class="badge bg-orange">审批</span></td>
+                  <td class="text-gray">今天 17:00</td>
+                  <td class="col-actions"><button class="btn bg-clear btn-xs" onclick="Jian.Toast&&Jian.Toast('示例：已打开审批 #A-1024（未接入后端）')">处理</button></td>
+                </tr>
+                <tr>
+                  <td>Q2 产品需求评审会议纪要确认</td>
+                  <td><span class="badge bg-blue">文档</span></td>
+                  <td class="text-gray">明天 12:00</td>
+                  <td class="col-actions"><button class="btn bg-clear btn-xs" onclick="Jian.Toast&&Jian.Toast('示例：已打开文档（未接入后端）')">查看</button></td>
+                </tr>
+                <tr>
+                  <td>客户回访：华东科技有限公司</td>
+                  <td><span class="badge bg-green">销售</span></td>
+                  <td class="text-gray">04-10</td>
+                  <td class="col-actions"><button class="btn bg-clear btn-xs" onclick="Jian.Toast&&Jian.Toast('示例：已创建跟进任务（未接入后端）')">跟进</button></td>
+                </tr>
+                <tr>
+                  <td>工单 #T-390 登录异常排查</td>
+                  <td><span class="badge bg-red">工单</span></td>
+                  <td class="text-gray">今天 15:00</td>
+                  <td class="col-actions"><button class="btn bg-clear btn-xs" onclick="Jian.Toast&&Jian.Toast('示例：已进入工单详情（未接入后端）')">处理</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col8">
+        <div class="card mb16">
+          <div class="card-header">快捷入口</div>
+          <div class="card-body">
+            <div class="flex flex-col gap8">
+              <a class="btn w-full" href="hr-employee.html"><i class="bi bi-people"></i> 员工管理</a>
+              <a class="btn w-full" href="sale-order.html"><i class="bi bi-receipt"></i> 订单管理</a>
+              <a class="btn w-full" href="finance-overview.html"><i class="bi bi-cash-stack"></i> 财务概览</a>
+              <a class="btn w-full" href="product-roadmap.html"><i class="bi bi-map"></i> 产品路线图</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb16">
+          <div class="card-header">系统状态</div>
+          <div class="card-body">
+            <div class="flex items-center justify-between mb8">
+              <span class="text-gray">API 服务</span>
+              <span class="badge bg-green">正常</span>
+            </div>
+            <div class="flex items-center justify-between mb8">
+              <span class="text-gray">数据同步</span>
+              <span class="badge bg-green">正常</span>
+            </div>
+            <div class="flex items-center justify-between mb8">
+              <span class="text-gray">定时任务</span>
+              <span class="badge bg-orange">延迟 2 分钟</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-gray">备份</span>
+              <span class="badge bg-blue">今日 03:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span>最近动态</span>
+        <span class="text-gray" style="font-size:12px;">示例数据</span>
+      </div>
+      <div class="card-body">
+        <div class="timeline">
+          <div class="timeline-item" style="border-left-color:var(--green)">
+            <div class="timeline-dot bg-green"></div>
+            <div class="timeline-content">
+              <h5 class="timeline-title">订单 #SO-20240409-018 已完成</h5>
+              <p class="timeline-meta">10 分钟前 · 销售</p>
+            </div>
+          </div>
+          <div class="timeline-item" style="border-left-color:var(--blue)">
+            <div class="timeline-dot bg-blue"></div>
+            <div class="timeline-content">
+              <h5 class="timeline-title">版本 v2.4.0 部署完成</h5>
+              <p class="timeline-meta">35 分钟前 · 发布</p>
+            </div>
+          </div>
+          <div class="timeline-item" style="border-left-color:var(--orange)">
+            <div class="timeline-dot bg-orange"></div>
+            <div class="timeline-content">
+              <h5 class="timeline-title">请假审批待处理（李明）</h5>
+              <p class="timeline-meta">1 小时前 · OA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function() {
+      if (window.__jianSidebarToggleBound) return;
+      window.__jianSidebarToggleBound = true;
+      document.addEventListener('click', function(e) {
+        var btn = e.target.closest('#sidebar-toggle');
+        if (!btn) return;
+        if(window.Jian&&Jian.Sidebar){Jian.Sidebar.toggleCollapse();}else{document.body.classList.toggle('sidebar-collapsed');}
+      });
+    })();
+  </script>
+  <script>
+    (function(){
+      if (window.__jianPjaxInit) return;
+      window.__jianPjaxInit = true;
+      if (window.Jian && Jian.Pjax) {
+        Jian.Pjax.init({
+          links: '.sidebar-nav a[href]:not([href^="#"]):not([href^="javascript:"])',
+          replace: ['.main-header', '.main-content'],
+          executeScripts: true,
+          scrollToTop: false
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

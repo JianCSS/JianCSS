@@ -1,0 +1,100 @@
+<!-- 进度条 - 可复用片段 -->
+
+<!-- 基础进度条 -->
+<div class="progress">
+    <div class="progress-bar" style="width: 30%"></div>
+</div>
+
+<!-- 不同进度 -->
+<div class="progress">
+    <div class="progress-bar" style="width: 60%"></div>
+</div>
+
+<div class="progress">
+    <div class="progress-bar" style="width: 90%"></div>
+</div>
+
+<!-- 组合示例：带标签的进度条 -->
+<div class="flex items-center gap8">
+    <span>下载进度</span>
+    <div class="progress flex-1">
+        <div class="progress-bar" style="width: 75%"></div>
+    </div>
+    <span>75%</span>
+</div>
+
+<!-- 组合示例：任务进度卡片 -->
+<div class="card">
+    <div class="card-header">
+        <h3>项目进度</h3>
+    </div>
+    <div class="card-body">
+        <div class="mb16">
+            <div class="flex justify-between mb8">
+                <span>设计阶段</span>
+                <span class="text-green">100%</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" style="width: 100%"></div>
+            </div>
+        </div>
+        <div class="mb16">
+            <div class="flex justify-between mb8">
+                <span>开发阶段</span>
+                <span class="text-blue">65%</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" style="width: 65%"></div>
+            </div>
+        </div>
+        <div class="mb16">
+            <div class="flex justify-between mb8">
+                <span>测试阶段</span>
+                <span class="text-yellow">30%</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" style="width: 30%"></div>
+            </div>
+        </div>
+        <div>
+            <div class="flex justify-between mb8">
+                <span>部署阶段</span>
+                <span class="text-gray">0%</span>
+            </div>
+            <div class="progress">
+                <div class="progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 组合示例：文件上传进度 -->
+<div class="card">
+    <div class="card-body">
+        <div class="flex items-center gap16 mb16">
+            <div class="avatar bg-blue">文</div>
+            <div class="flex-1">
+                <div class="flex justify-between mb8">
+                    <span>document.pdf</span>
+                    <span>2.5 MB / 5 MB</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 50%"></div>
+                </div>
+            </div>
+            <button class="btn bg-clear">×</button>
+        </div>
+        <div class="flex items-center gap16">
+            <div class="avatar bg-green">图</div>
+            <div class="flex-1">
+                <div class="flex justify-between mb8">
+                    <span>image.jpg</span>
+                    <span class="text-green">完成</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

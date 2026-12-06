@@ -1,0 +1,62 @@
+<!-- 下拉菜单 - 可复用片段 -->
+
+<!-- 基础下拉菜单 -->
+<div class="dropdown">
+    <button class="btn">下拉菜单 ▼</button>
+    <div class="dropdown-content">
+        <a href="#" class="dropdown-item">菜单项1</a>
+        <a href="#" class="dropdown-item">菜单项2</a>
+        <a href="#" class="dropdown-item">菜单项3</a>
+    </div>
+</div>
+
+<!-- 组合示例：操作菜单 -->
+<div class="dropdown">
+    <button class="btn bg-blue">操作 ▼</button>
+    <div class="dropdown-content">
+        <a href="#" class="dropdown-item">编辑</a>
+        <a href="#" class="dropdown-item">复制</a>
+        <a href="#" class="dropdown-item">移动</a>
+        <a href="#" class="dropdown-item text-red">删除</a>
+    </div>
+</div>
+
+<!-- 组合示例：用户菜单 -->
+<div class="dropdown">
+    <button class="btn flex items-center gap8">
+        <div class="avatar bg-blue" style="width: 24px; height: 24px; font-size: 0.75rem;">张</div>
+        <span>张三</span>
+        <span>▼</span>
+    </button>
+    <div class="dropdown-content">
+        <a href="#" class="dropdown-item">个人资料</a>
+        <a href="#" class="dropdown-item">设置</a>
+        <a href="#" class="dropdown-item">帮助</a>
+        <a href="#" class="dropdown-item text-red">退出登录</a>
+    </div>
+</div>
+
+<!-- 组合示例：表格操作列 -->
+<table>
+    <thead>
+        <tr>
+            <th>名称</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>项目1</td>
+            <td>
+                <div class="dropdown">
+                    <button class="btn">操作 ▼</button>
+                    <div class="dropdown-content">
+                        <a href="#" class="dropdown-item">查看</a>
+                        <a href="#" class="dropdown-item">编辑</a>
+                        <a href="#" class="dropdown-item text-red">删除</a>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>

@@ -1,0 +1,184 @@
+/* 其他小组件集合 */
+
+/* 角标 */
+.corner-mark {
+    box-shadow: 0 0 0 2px #fff;
+    width: .75rem;
+    height: .75rem;
+    font-size: .1rem;
+    line-height: .7rem;
+    border: 0;
+    text-align: center
+}
+
+/* 计数器 */
+.counter {
+    display: flex;
+    align-items: center;
+    border: var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+    width: fit-content;
+}
+
+.counter-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    background-color: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+}
+
+.counter-input {
+    width: 50px;
+    text-align: center;
+    border: none;
+    border-left: var(--border);
+    border-right: var(--border);
+    padding: 0.5rem;
+    border-radius: unset;
+    background-color: transparent;
+    box-shadow: none;
+    ;
+    margin: 0;
+}
+
+/* 文件上传 */
+.file-upload {
+    border: 2px dashed var(--border);
+    border-radius: 5px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.file-upload:hover {
+    border-color: var(--blue);
+}
+
+.file-upload input[type="file"] {
+    display: none;
+}
+
+/* 日期选择器 */
+.date-picker {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-size: .875rem;
+    line-height: 1.25rem;
+    background-color: var(--background);
+    margin: .5em;
+    outline: 0;
+    box-shadow: var(--box-shadow);
+}
+
+/* 复合选择器 */
+.combo-selector {
+    display: flex;
+    border: var(--border);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.combo-selector .input {
+    flex: 1;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+.combo-selector .btn {
+    border-radius: 0;
+    border-left: var(--border);
+}
+
+/* 分步表单 */
+.step-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.step-form .step {
+    display: none;
+}
+
+.step-form .step.active {
+    display: block;
+}
+
+.step-form-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+/* 加载图标 */
+.loading_i {
+    -webkit-animation: spin 1s linear infinite;
+    border-top-color: transparent;
+    animation: spin 1s linear infinite;
+    border: 3px solid #fff;
+    width: 1em;
+    display: inline-block;
+    height: 1em;
+    background-color: transparent;
+    margin: -5px 3px
+}
+
+/* 圆形 */
+.rounded-full {
+    border-radius: 100%
+}
+
+/* 提示文本 */
+.prompt {
+    font-size: .875rem;
+    line-height: 1.25rem;
+    padding: 1rem
+}
+
+/* 卡片背景 */
+.bg-card {
+    background-color: var(--background);
+    color: var(--text)
+}
+
+/* 无边框 */
+.no-border {
+    border: 0
+}
+
+/* 无内边距 */
+.no-padding {
+    padding: 0
+}
+
+/* 布局辅助 */
+.main-with-nav {
+    margin-left: 60px;
+    padding: 80px 20px 20px;
+    width: 100%;
+    transition: margin-left 0.3s ease;
+}
+
+/* 颜色展示 */
+.color-swatch {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* vditor 暗色模式 */
+.dark .vditor-reset {
+    color: #fff
+}

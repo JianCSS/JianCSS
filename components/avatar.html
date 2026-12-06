@@ -1,0 +1,49 @@
+<!-- 头像 - 可复用片段 -->
+
+<!-- 基础头像 -->
+<div class="avatar bg-blue">张</div>
+<div class="avatar bg-green">李</div>
+<div class="avatar bg-red">王</div>
+
+<!-- 组合示例：用户信息 -->
+<div class="flex items-center gap16">
+    <div class="avatar bg-blue" style="width: 48px; height: 48px; font-size: 1.2rem;">张</div>
+    <div>
+        <h4 class="m0">张三</h4>
+        <p class="text-gray m0">zhangsan@example.com</p>
+    </div>
+</div>
+
+<!-- 组合示例：头像组 -->
+<div class="flex items-center">
+    <div class="avatar bg-blue" style="margin-right: -10px; border: 2px solid white;">张</div>
+    <div class="avatar bg-green" style="margin-right: -10px; border: 2px solid white;">李</div>
+    <div class="avatar bg-red" style="margin-right: -10px; border: 2px solid white;">王</div>
+    <div class="avatar bg-gray" style="border: 2px solid white;">+5</div>
+</div>
+
+<!-- 组合示例：评论列表 -->
+<div class="card">
+    <div class="card-body">
+        <div class="flex gap16 mb16">
+            <div class="avatar bg-blue">张</div>
+            <div class="flex-1">
+                <div class="flex justify-between items-center mb8">
+                    <strong>张三</strong>
+                    <span class="text-gray" style="font-size: 0.875rem;">2024-03-15</span>
+                </div>
+                <p class="m0">这是一条评论内容</p>
+            </div>
+        </div>
+        <div class="flex gap16">
+            <div class="avatar bg-green">李</div>
+            <div class="flex-1">
+                <div class="flex justify-between items-center mb8">
+                    <strong>李四</strong>
+                    <span class="text-gray" style="font-size: 0.875rem;">2024-03-15</span>
+                </div>
+                <p class="m0">这是另一条评论内容</p>
+            </div>
+        </div>
+    </div>
+</div>

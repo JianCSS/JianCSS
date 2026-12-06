@@ -1,0 +1,78 @@
+<!-- 开关 - 可复用片段 -->
+
+<!-- 基础开关 -->
+<label class="switch">
+    <input type="checkbox" checked>
+    <span class="slider round"></span>
+</label>
+
+<label class="switch">
+    <input type="checkbox">
+    <span class="slider round"></span>
+</label>
+
+<!-- 组合示例：设置列表 -->
+<div class="card">
+    <div class="card-body">
+        <div class="flex justify-between items-center mb16">
+            <span>启用通知</span>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider round"></span>
+            </label>
+        </div>
+        <div class="flex justify-between items-center mb16">
+            <span>自动保存</span>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider round"></span>
+            </label>
+        </div>
+        <div class="flex justify-between items-center">
+            <span>深色模式</span>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider round"></span>
+            </label>
+        </div>
+    </div>
+</div>
+
+<!-- 组合示例：系统设置 -->
+<div class="card">
+    <div class="card-header">
+        <h3>系统设置</h3>
+    </div>
+    <div class="card-body">
+        <div class="flex justify-between items-center mb16 pb16" style="border-bottom: var(--border);">
+            <div>
+                <h4 class="m0">WiFi</h4>
+                <p class="text-gray m0">连接到无线网络</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider round"></span>
+            </label>
+        </div>
+        <div class="flex justify-between items-center mb16 pb16" style="border-bottom: var(--border);">
+            <div>
+                <h4 class="m0">蓝牙</h4>
+                <p class="text-gray m0">启用蓝牙功能</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider round"></span>
+            </label>
+        </div>
+        <div class="flex justify-between items-center">
+            <div>
+                <h4 class="m0">移动数据</h4>
+                <p class="text-gray m0">使用移动网络</p>
+            </div>
+            <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider round"></span>
+            </label>
+        </div>
+    </div>
+</div>

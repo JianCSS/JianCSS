@@ -1,0 +1,71 @@
+<!-- 角标 -->
+<div style="position: relative; display: inline-block;">
+    消息
+    <span class="corner-mark badge bg-red" style="position: absolute; top: -5px; right: -5px;">3</span>
+</div>
+
+<!-- 计数器 -->
+<div class="counter">
+    <button class="counter-btn" onclick="this.nextElementSibling.stepDown()">-</button>
+    <input type="number" class="counter-input" value="1" min="1" max="10">
+    <button class="counter-btn" onclick="this.previousElementSibling.stepUp()">+</button>
+</div>
+
+<!-- 文件上传 -->
+<div class="file-upload">
+    <input type="file" id="file-input">
+    <label for="file-input">
+        <p>点击或拖拽文件到此处上传</p>
+    </label>
+</div>
+
+<!-- 日期选择器 -->
+<input type="date" class="date-picker">
+
+<!-- 复合选择器 -->
+<div class="combo-selector">
+    <input type="text" class="input" placeholder="选择...">
+    <button class="btn">选择</button>
+</div>
+
+<!-- 分步表单 -->
+<div class="step-form">
+    <div class="step active">
+        <h3>步骤1</h3>
+        <p>第一步内容</p>
+    </div>
+    <div class="step">
+        <h3>步骤2</h3>
+        <p>第二步内容</p>
+    </div>
+    <div class="step-form-nav">
+        <button class="btn">上一步</button>
+        <button class="btn bg-blue">下一步</button>
+    </div>
+</div>
+
+<!-- 加载图标 -->
+<span class="loading_i"></span>
+
+<!-- 圆形 -->
+<div class="rounded-full bg-blue" style="width: 50px; height: 50px;"></div>
+
+<!-- 无边框/无内边距 -->
+<div class="no-border">无边框</div>
+<div class="no-padding">无内边距</div>
+
+<!-- 布局辅助 -->
+<div class="main-with-nav">
+    主内容区（带左侧导航）
+</div>
+
+<!-- 使用 card + 间距工具类 -->
+<div class="card p16">
+    <h2 class="mb16">组件标题</h2>
+    <p>组件内容</p>
+</div>
+
+<!-- 颜色展示 -->
+<span class="color-swatch bg-blue"></span>
+<span class="color-swatch bg-green"></span>
+<span class="color-swatch bg-red"></span>

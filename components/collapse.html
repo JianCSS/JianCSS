@@ -1,0 +1,28 @@
+<!-- 折叠面板 -->
+<div class="collapse">
+    <div class="collapse-header">
+        点击展开/收起
+    </div>
+    <div class="collapse-content">
+        <p>折叠面板内容</p>
+    </div>
+</div>
+
+<!-- 默认展开 -->
+<div class="collapse active">
+    <div class="collapse-header">
+        默认展开
+    </div>
+    <div class="collapse-content">
+        <p>默认展开的内容</p>
+    </div>
+</div>
+
+<!-- JavaScript 交互 -->
+<script>
+document.querySelectorAll('.collapse-header').forEach(header => {
+    header.addEventListener('click', function() {
+        this.parentElement.classList.toggle('active');
+    });
+});
+</script>

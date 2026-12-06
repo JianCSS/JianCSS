@@ -1,0 +1,125 @@
+<!-- 表格组件 - 可复用片段 -->
+
+<!-- 基础表格 -->
+<table>
+    <thead>
+        <tr>
+            <th>列1</th>
+            <th>列2</th>
+            <th>列3</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>数据1</td>
+            <td>数据2</td>
+            <td>数据3</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- 组合示例：用户列表表格 -->
+<div class="card">
+    <div class="card-header flex justify-between items-center">
+        <h3>用户列表</h3>
+        <button class="btn bg-blue">新增用户</button>
+    </div>
+    <div class="card-body p0">
+        <table>
+            <thead>
+                <tr>
+                    <th class="text-center">ID</th>
+                    <th>用户名</th>
+                    <th>邮箱</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-center">1</td>
+                    <td>张三</td>
+                    <td>zhangsan@example.com</td>
+                    <td><span class="badge bg-green">正常</span></td>
+                    <td>
+                        <button class="btn">编辑</button>
+                        <button class="btn bg-red">删除</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-center">2</td>
+                    <td>李四</td>
+                    <td>lisi@example.com</td>
+                    <td><span class="badge bg-yellow">待审核</span></td>
+                    <td>
+                        <button class="btn">编辑</button>
+                        <button class="btn bg-red">删除</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-center">3</td>
+                    <td>王五</td>
+                    <td>wangwu@example.com</td>
+                    <td><span class="badge bg-red">已禁用</span></td>
+                    <td>
+                        <button class="btn">编辑</button>
+                        <button class="btn bg-red">删除</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer flex justify-between items-center">
+        <span>共 100 条记录</span>
+        <ul class="pagination m0">
+            <li class="page-item"><a href="#" class="page-link">上一页</a></li>
+            <li class="page-item"><a href="#" class="page-link">1</a></li>
+            <li class="page-item active"><a href="#" class="page-link">2</a></li>
+            <li class="page-item"><a href="#" class="page-link">3</a></li>
+            <li class="page-item"><a href="#" class="page-link">下一页</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- 组合示例：订单列表 -->
+<div class="card">
+    <div class="card-header">
+        <h3>订单列表</h3>
+    </div>
+    <div class="card-body p0">
+        <table>
+            <thead>
+                <tr>
+                    <th>订单号</th>
+                    <th>客户</th>
+                    <th>金额</th>
+                    <th>状态</th>
+                    <th>创建时间</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#2024001</td>
+                    <td>张三</td>
+                    <td class="text-blue">¥1,299.00</td>
+                    <td><span class="badge bg-green">已完成</span></td>
+                    <td>2024-03-15 10:30</td>
+                </tr>
+                <tr>
+                    <td>#2024002</td>
+                    <td>李四</td>
+                    <td class="text-blue">¥599.00</td>
+                    <td><span class="badge bg-yellow">待发货</span></td>
+                    <td>2024-03-15 11:20</td>
+                </tr>
+                <tr>
+                    <td>#2024003</td>
+                    <td>王五</td>
+                    <td class="text-blue">¥2,999.00</td>
+                    <td><span class="badge bg-blue">配送中</span></td>
+                    <td>2024-03-15 14:15</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

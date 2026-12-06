@@ -1,0 +1,141 @@
+<!-- 对话框组件 - 可复用片段 -->
+
+<!-- 基础对话框 -->
+<dialog class="dialog">
+    <div class="dialog-header">
+        <h3>标题</h3>
+    </div>
+    <div class="dialog-body">
+        <p>内容</p>
+    </div>
+    <div class="dialog-footer">
+        <button class="btn" onclick="this.closest('dialog').close()">取消</button>
+        <button class="btn bg-blue">确定</button>
+    </div>
+</dialog>
+
+<!-- 打开对话框按钮 -->
+<button class="btn bg-blue" onclick="document.getElementById('demo-dialog').showModal()">打开对话框</button>
+
+<!-- 组合示例：确认对话框 -->
+<dialog id="confirm-dialog" class="dialog">
+    <div class="dialog-header">
+        <h3>确认删除</h3>
+        <button class="btn bg-clear" onclick="this.closest('dialog').close()">×</button>
+    </div>
+    <div class="dialog-body">
+        <p>确定要删除这条记录吗？此操作不可撤销。</p>
+    </div>
+    <div class="dialog-footer">
+        <button class="btn" onclick="this.closest('dialog').close()">取消</button>
+        <button class="btn bg-red">删除</button>
+    </div>
+</dialog>
+
+<!-- 组合示例：编辑对话框 -->
+<dialog id="edit-dialog" class="dialog" style="width: 500px;">
+    <div class="dialog-header">
+        <h3>编辑用户</h3>
+        <button class="btn bg-clear" onclick="this.closest('dialog').close()">×</button>
+    </div>
+    <div class="dialog-body">
+        <div class="mb16">
+            <label class="block mb8">用户名</label>
+            <input type="text" class="input" value="张三">
+        </div>
+        <div class="mb16">
+            <label class="block mb8">邮箱</label>
+            <input type="email" class="input" value="zhangsan@example.com">
+        </div>
+        <div class="mb16">
+            <label class="block mb8">状态</label>
+            <select class="select">
+                <option>正常</option>
+                <option>禁用</option>
+            </select>
+        </div>
+    </div>
+    <div class="dialog-footer">
+        <button class="btn" onclick="this.closest('dialog').close()">取消</button>
+        <button class="btn bg-blue">保存</button>
+    </div>
+</dialog>
+
+<!-- 组合示例：表单对话框 -->
+<dialog id="form-dialog" class="dialog" style="width: 600px;">
+    <div class="dialog-header">
+        <h3>新增产品</h3>
+        <button class="btn bg-clear" onclick="this.closest('dialog').close()">×</button>
+    </div>
+    <div class="dialog-body">
+        <div class="grid gap16">
+            <div class="col12">
+                <label class="block mb8">产品名称</label>
+                <input type="text" class="input" placeholder="请输入产品名称">
+            </div>
+            <div class="col12">
+                <label class="block mb8">分类</label>
+                <select class="select">
+                    <option>请选择分类</option>
+                    <option>电子产品</option>
+                    <option>服装</option>
+                </select>
+            </div>
+            <div class="col12">
+                <label class="block mb8">价格</label>
+                <input type="number" class="input" placeholder="0.00">
+            </div>
+            <div class="col12">
+                <label class="block mb8">库存</label>
+                <input type="number" class="input" placeholder="0">
+            </div>
+            <div class="col24">
+                <label class="block mb8">描述</label>
+                <textarea class="input" rows="3" placeholder="请输入产品描述"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="dialog-footer">
+        <button class="btn" onclick="this.closest('dialog').close()">取消</button>
+        <button class="btn bg-blue">提交</button>
+    </div>
+</dialog>
+
+<!-- 组合示例：用户详情对话框 -->
+<dialog id="user-detail-dialog" class="dialog" style="width: 500px;">
+    <div class="dialog-header">
+        <h3>用户详情</h3>
+        <button class="btn bg-clear" onclick="this.closest('dialog').close()">×</button>
+    </div>
+    <div class="dialog-body">
+        <div class="flex items-center gap16 mb16">
+            <div class="avatar bg-blue" style="width: 60px; height: 60px; font-size: 1.5rem;">张</div>
+            <div>
+                <h4 class="m0">张三</h4>
+                <p class="text-gray m0">zhangsan@example.com</p>
+            </div>
+        </div>
+        <div class="mb16">
+            <div class="flex justify-between mb8">
+                <span class="text-gray">用户ID</span>
+                <span>#10001</span>
+            </div>
+            <div class="flex justify-between mb8">
+                <span class="text-gray">注册时间</span>
+                <span>2024-01-01</span>
+            </div>
+            <div class="flex justify-between mb8">
+                <span class="text-gray">最后登录</span>
+                <span>2024-03-15</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray">状态</span>
+                <span class="badge bg-green">正常</span>
+            </div>
+        </div>
+    </div>
+    <div class="dialog-footer">
+        <button class="btn" onclick="this.closest('dialog').close()">关闭</button>
+        <button class="btn bg-blue">编辑</button>
+    </div>
+</dialog>

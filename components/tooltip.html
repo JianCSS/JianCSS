@@ -1,0 +1,45 @@
+<!-- 工具提示 - 可复用片段 -->
+
+<!-- 基础工具提示 -->
+<div class="tooltip">
+    <button class="btn">悬停显示提示</button>
+    <span class="tooltip-text">提示文本</span>
+</div>
+
+<!-- 组合示例：表格中的工具提示 -->
+<table>
+    <thead>
+        <tr>
+            <th>
+                <div class="tooltip">
+                    <span>用户名 <span style="cursor: help;">ⓘ</span></span>
+                    <span class="tooltip-text">用户的登录名称</span>
+                </div>
+            </th>
+            <th>
+                <div class="tooltip">
+                    <span>邮箱 <span style="cursor: help;">ⓘ</span></span>
+                    <span class="tooltip-text">用户的联系邮箱</span>
+                </div>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>张三</td>
+            <td>zhangsan@example.com</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- 组合示例：图标按钮带提示 -->
+<div class="flex gap16">
+    <div class="tooltip">
+        <button class="btn">编辑</button>
+        <span class="tooltip-text">编辑此项目</span>
+    </div>
+    <div class="tooltip">
+        <button class="btn bg-red">删除</button>
+        <span class="tooltip-text">删除此项目</span>
+    </div>
+</div>

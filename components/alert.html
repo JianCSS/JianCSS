@@ -1,0 +1,63 @@
+<!-- 警告框 - 可复用片段 -->
+
+<!-- 基础警告框 -->
+<div class="alert alert-success">成功提示</div>
+<div class="alert alert-warning">警告提示</div>
+<div class="alert alert-error">错误提示</div>
+
+<!-- 组合示例：带关闭按钮的警告框 -->
+<div class="alert alert-success flex justify-between items-center">
+    <span>操作成功！</span>
+    <button class="btn bg-clear" style="padding: 0 5px;" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<!-- 组合示例：表单验证错误提示 -->
+<div class="card">
+    <div class="card-body">
+        <div class="mb16">
+            <label class="block mb8">用户名</label>
+            <input type="text" class="input" value="test">
+            <div class="alert alert-error mt8" style="padding: 8px;">
+                用户名已被占用
+            </div>
+        </div>
+        <div class="mb16">
+            <label class="block mb8">邮箱</label>
+            <input type="email" class="input" value="invalid-email">
+            <div class="alert alert-error mt8" style="padding: 8px;">
+                请输入有效的邮箱地址
+            </div>
+        </div>
+        <button class="btn bg-blue">提交</button>
+    </div>
+</div>
+
+<!-- 组合示例：系统通知 -->
+<div class="card">
+    <div class="card-body">
+        <div class="alert alert-warning mb16">
+            <strong>注意：</strong> 您的账户将在 3 天后过期，请及时续费。
+        </div>
+        <div class="alert alert-info mb16">
+            <strong>提示：</strong> 系统将于今晚 22:00 进行维护，预计持续 2 小时。
+        </div>
+        <div class="alert alert-success">
+            <strong>恭喜：</strong> 您的订单已成功提交！
+        </div>
+    </div>
+</div>
+
+<!-- 组合示例：操作结果反馈 -->
+<div class="card">
+    <div class="card-body">
+        <div class="alert alert-success flex items-start gap8">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M10 0C4.48 0 0 4.48 0 10s4.48 10 10 10 10-4.48 10-10S15.52 0 10 0zm-2 15l-5-5 1.41-1.41L8 12.17l7.59-7.59L17 6l-9 9z"/>
+            </svg>
+            <div>
+                <strong>操作成功</strong>
+                <p class="m0 mt8">您的信息已成功保存。</p>
+            </div>
+        </div>
+    </div>
+</div>

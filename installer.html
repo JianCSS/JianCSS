@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JianCSS v2 - CSS 裁剪工具</title>
+  <link rel="stylesheet" href="jian.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="jian.js"></script>
+  <style>
+    body { margin: 0; background: var(--background); color: var(--text); }
+    .page { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .hero-title { font-size: 2rem; margin: 0 0 8px; }
+    .hero-desc { margin: 0; color: var(--gray); }
+    .muted { color: var(--gray); }
+    .module-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .module-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: var(--border); border-radius: 8px; background: var(--background); }
+    .module-item:hover { background: var(--bg-secondary); }
+    .module-item input { margin-top: 3px; }
+    .module-name { font-size: 14px; font-weight: 500; }
+    .module-path { font-size: 12px; color: var(--gray); word-break: break-all; }
+    .toolbar-sticky { position: sticky; bottom: 16px; z-index: 10; }
+    pre { margin: 0; padding: 16px; overflow: auto; background: var(--bg-secondary); border: var(--border); border-radius: 8px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    @media (max-width: 900px) { .module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .module-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card mb16">
+      <div class="card-body flex justify-between items-center flex-wrap gap16">
+        <div>
+          <span class="badge bg-theme">v2</span>
+          <h1 class="hero-title mt8">CSS 裁剪工具</h1>
+          <p class="hero-desc">按需选择 JianCSS 模块，生成精简版 <code>jian.css</code> 或打包后的单文件 CSS。</p>
+        </div>
+        <div class="flex gap8 flex-wrap">
+          <a class="btn" href="index.html"><i class="bi bi-grid"></i> 组件展示</a>
+          <a class="btn bg-theme" href="examples/index.html"><i class="bi bi-box-arrow-up-right"></i> 后台测试站点</a>
+          <button class="btn" onclick="Jian.Theme.toggle()"><i class="bi bi-moon-stars"></i> 切换主题</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb16">
+      <div class="card-header flex justify-between items-center flex-wrap gap8">
+        <span>选择模块</span>
+        <div class="flex gap8 flex-wrap">
+          <button class="btn btn-sm" onclick="setAll(true)">全选</button>
+          <button class="btn btn-sm" onclick="setAll(false)">全不选</button>
+          <button class="btn btn-sm" onclick="selectRecommended()">推荐最小集</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="muted mt0 mb16">提示：<code>base/variables.css</code> 和 <code>base/reset.css</code> 建议保留；组件可按需选择。</p>
+        <div id="module-groups"></div>
+      </div>
+    </div>
+
+    <div class="card mb16">
+      <div class="card-header">输出预览</div>
+      <div class="card-body">
+        <div class="flex justify-between items-center flex-wrap gap8 mb16">
+          <div class="muted">已选 <strong id="selected-count">0</strong> / <span id="total-count">0</span> 个模块</div>
+          <div class="muted" id="output-size">估算大小：-</div>
+        </div>
+<pre><code id="output-code"></code></pre>
+      </div>
+    </div>
+
+    <div class="card toolbar-sticky">
+      <div class="card-body flex justify-between items-center flex-wrap gap12">
+        <div class="muted" style="font-size:13px;">“打包单文件”会通过 HTTP 读取各 CSS 文件并合并（请使用本地服务器打开本页）。</div>
+        <div class="flex gap8 flex-wrap">
+          <button class="btn" onclick="copyOutput()"><i class="bi bi-clipboard"></i> 复制 import 版</button>
+          <button class="btn" onclick="downloadImports()"><i class="bi bi-download"></i> 下载 import 版</button>
+          <button class="btn bg-theme" onclick="downloadBundle()"><i class="bi bi-file-earmark-zip"></i> 下载打包单文件</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODULES = [
+      { group: 'Base 基础', name: 'variables 变量', path: './base/variables.css', recommended: true },
+      { group: 'Base 基础', name: 'reset 重置', path: './base/reset.css', recommended: true },
+      { group: 'Base 基础', name: 'animations 动画', path: './base/animations.css', recommended: false },
+
+      { group: 'Components 组件', name: 'navigation 导航', path: './components/navigation.css', recommended: false },
+      { group: 'Components 组件', name: 'sidebar 侧栏', path: './components/sidebar.css', recommended: false },
+      { group: 'Components 组件', name: 'admin-layout 后台布局', path: './components/admin-layout.css', recommended: false },
+      { group: 'Components 组件', name: 'theme-panel 主题面板', path: './components/theme-panel.css', recommended: false },
+      { group: 'Components 组件', name: 'stat-card 统计卡片', path: './components/stat-card.css', recommended: false },
+      { group: 'Components 组件', name: 'timeline 时间线', path: './components/timeline.css', recommended: false },
+      { group: 'Components 组件', name: 'form 表单', path: './components/form.css', recommended: true },
+      { group: 'Components 组件', name: 'button 按钮', path: './components/button.css', recommended: true },
+      { group: 'Components 组件', name: 'card 卡片', path: './components/card.css', recommended: true },
+      { group: 'Components 组件', name: 'table 表格', path: './components/table.css', recommended: true },
+      { group: 'Components 组件', name: 'dialog 弹窗', path: './components/dialog.css', recommended: true },
+      { group: 'Components 组件', name: 'dropdown 下拉菜单', path: './components/dropdown.css', recommended: true },
+      { group: 'Components 组件', name: 'tabs 标签页', path: './components/tabs.css', recommended: false },
+      { group: 'Components 组件', name: 'segmented 分段选择', path: './components/segmented.css', recommended: false },
+      { group: 'Components 组件', name: 'progress 进度条', path: './components/progress.css', recommended: false },
+      { group: 'Components 组件', name: 'badge 徽章', path: './components/badge.css', recommended: true },
+      { group: 'Components 组件', name: 'alert 提示', path: './components/alert.css', recommended: false },
+      { group: 'Components 组件', name: 'pagination 分页', path: './components/pagination.css', recommended: false },
+      { group: 'Components 组件', name: 'tooltip 提示框', path: './components/tooltip.css', recommended: false },
+      { group: 'Components 组件', name: 'avatar 头像', path: './components/avatar.css', recommended: false },
+      { group: 'Components 组件', name: 'steps 步骤条', path: './components/steps.css', recommended: false },
+      { group: 'Components 组件', name: 'switch 开关', path: './components/switch.css', recommended: false },
+      { group: 'Components 组件', name: 'breadcrumb 面包屑', path: './components/breadcrumb.css', recommended: false },
+      { group: 'Components 组件', name: 'collapse 折叠面板', path: './components/collapse.css', recommended: false },
+      { group: 'Components 组件', name: 'rating 评分', path: './components/rating.css', recommended: false },
+      { group: 'Components 组件', name: 'color-picker 颜色选择', path: './components/color-picker.css', recommended: false },
+      { group: 'Components 组件', name: 'skeleton 骨架屏', path: './components/skeleton.css', recommended: false },
+      { group: 'Components 组件', name: 'toast 消息', path: './components/toast.css', recommended: true },
+      { group: 'Components 组件', name: 'bubble 气泡', path: './components/bubble.css', recommended: false },
+      { group: 'Components 组件', name: 'misc 杂项', path: './components/misc.css', recommended: false },
+      { group: 'Components 组件', name: 'theme 主题工具', path: './components/theme.css', recommended: true },
+
+      { group: 'Utilities / Layout', name: 'color 工具色', path: './utilities/color.css', recommended: true },
+      { group: 'Utilities / Layout', name: 'layouts 布局', path: './layouts.css', recommended: true }
+    ];
+
+    function render() {
+      const container = document.getElementById('module-groups');
+      const groups = [...new Set(MODULES.map(m => m.group))];
+      container.innerHTML = groups.map(group => {
+        const items = MODULES.filter(m => m.group === group);
+        return `
+          <div class="mb16">
+            <div class="flex justify-between items-center flex-wrap gap8 mb8">
+              <h3 class="m0" style="font-size:1rem;">${group}</h3>
+              <div class="flex gap8">
+                <button class="btn btn-xs" onclick="setGroup('${group}', true)">全选</button>
+                <button class="btn btn-xs" onclick="setGroup('${group}', false)">清空</button>
+              </div>
+            </div>
+            <div class="module-grid">
+              ${items.map(m => `
+                <label class="module-item">
+                  <input type="checkbox" class="module-check" data-path="${m.path}" ${m.recommended ? 'checked' : ''} onchange="updateOutput()">
+                  <div>
+                    <div class="module-name">${m.name}</div>
+                    <div class="module-path">${m.path}</div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('total-count').textContent = MODULES.length;
+      updateOutput();
+    }
+
+    function getSelected() {
+      return Array.from(document.querySelectorAll('.module-check:checked')).map(i => i.dataset.path);
+    }
+
+    function updateOutput() {
+      const selected = getSelected();
+      document.getElementById('selected-count').textContent = selected.length;
+      const code = selected.map(p => `@import url('${p}');`).join('\n');
+      document.getElementById('output-code').textContent = code || '/* 未选择任何模块 */';
+      estimateSize(selected);
+    }
+
+    async function estimateSize(paths) {
+      const el = document.getElementById('output-size');
+      try {
+        let total = 0;
+        for (const p of paths) {
+          const res = await fetch(p.replace('./', './'));
+          if (res.ok) {
+            const text = await res.text();
+            total += new Blob([text]).size;
+          }
+        }
+        el.textContent = '估算大小：' + (total / 1024).toFixed(1) + ' KB（未压缩）';
+      } catch (e) {
+        el.textContent = '估算大小：需要本地服务器（HTTP）';
+      }
+    }
+
+    function setAll(checked) {
+      document.querySelectorAll('.module-check').forEach(i => i.checked = checked);
+      updateOutput();
+    }
+
+    function setGroup(group, checked) {
+      const paths = MODULES.filter(m => m.group === group).map(m => m.path);
+      document.querySelectorAll('.module-check').forEach(i => { if (paths.includes(i.dataset.path)) i.checked = checked; });
+      updateOutput();
+    }
+
+    function selectRecommended() {
+      const rec = MODULES.filter(m => m.recommended).map(m => m.path);
+      document.querySelectorAll('.module-check').forEach(i => i.checked = rec.includes(i.dataset.path));
+      updateOutput();
+    }
+
+    function copyOutput() {
+      const text = document.getElementById('output-code').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        Jian.Toast && Jian.Toast('已复制 import 版 CSS', 'success');
+      }).catch(() => {
+        Jian.Toast && Jian.Toast('复制失败，请手动复制', 'error');
+      });
+    }
+
+    function download(filename, content) {
+      const blob = new Blob([content], { type: 'text/css;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function downloadImports() {
+      download('jian.custom.css', document.getElementById('output-code').textContent + '\n');
+      Jian.Toast && Jian.Toast('已下载 import 版', 'success');
+    }
+
+    async function downloadBundle() {
+      const selected = getSelected();
+      if (!selected.length) { Jian.Toast && Jian.Toast('请先选择模块', 'warning'); return; }
+      try {
+        let out = '/* JianCSS v2 - custom bundle */\n\n';
+        for (const p of selected) {
+          const res = await fetch(p.replace('./', './'));
+          if (!res.ok) throw new Error('无法读取 ' + p);
+          const text = await res.text();
+          out += `/* ${p} */\n` + text.trim() + '\n\n';
+        }
+        download('jian.bundle.css', out);
+        Jian.Toast && Jian.Toast('已下载打包单文件', 'success');
+      } catch (e) {
+        console.error(e);
+        Jian.Toast && Jian.Toast('打包失败：请使用本地 HTTP 服务器打开本页', 'error');
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

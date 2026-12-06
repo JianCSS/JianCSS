@@ -1,0 +1,24 @@
+name: Sync to JianCSS.github.io
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          deploy_key: ${{ secrets.DEPLOY_KEY }}
+          publish_dir: .
+          external_repository: JianCSS/JianCSS.github.io
+          publish_branch: main
+          exclude_assets: ''
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com

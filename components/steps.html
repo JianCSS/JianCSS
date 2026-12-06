@@ -1,0 +1,72 @@
+<!-- 步骤条 - 可复用片段 -->
+
+<!-- 基础步骤条 -->
+<div class="steps">
+    <div class="step completed">
+        <div class="step-number">1</div>
+        <div>第一步</div>
+    </div>
+    <div class="step active">
+        <div class="step-number">2</div>
+        <div>第二步</div>
+    </div>
+    <div class="step">
+        <div class="step-number">3</div>
+        <div>第三步</div>
+    </div>
+</div>
+
+<!-- 组合示例：订单流程 -->
+<div class="card">
+    <div class="card-body">
+        <div class="steps mb16">
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div>提交订单</div>
+            </div>
+            <div class="step completed">
+                <div class="step-number">2</div>
+                <div>支付成功</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">3</div>
+                <div>商家发货</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>确认收货</div>
+            </div>
+        </div>
+        <div class="alert alert-info">
+            商家正在准备发货，请耐心等待...
+        </div>
+    </div>
+</div>
+
+<!-- 组合示例：注册流程 -->
+<div class="card">
+    <div class="card-body">
+        <div class="steps mb16">
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div>填写信息</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">2</div>
+                <div>邮箱验证</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>完成注册</div>
+            </div>
+        </div>
+        <div class="mb16">
+            <label class="block mb8">验证码</label>
+            <div class="btns">
+                <input type="text" class="input" placeholder="请输入验证码">
+                <button class="btn">发送验证码</button>
+            </div>
+        </div>
+        <button class="btn bg-blue">下一步</button>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+<!-- 标签页 - 可复用片段 -->
+
+<!-- 基础标签页 -->
+<div class="tabs">
+    <div class="tab active">标签1</div>
+    <div class="tab">标签2</div>
+    <div class="tab">标签3</div>
+</div>
+<div class="tab-content active">内容1</div>
+<div class="tab-content">内容2</div>
+<div class="tab-content">内容3</div>
+
+<!-- 组合示例：卡片内标签页 -->
+<div class="card">
+    <div class="card-body p0">
+        <div class="tabs">
+            <div class="tab active">基本信息</div>
+            <div class="tab">详细信息</div>
+            <div class="tab">设置</div>
+        </div>
+        <div class="tab-content active p16">
+            <p>基本信息内容</p>
+        </div>
+        <div class="tab-content p16">
+            <p>详细信息内容</p>
+        </div>
+        <div class="tab-content p16">
+            <p>设置内容</p>
+        </div>
+    </div>
+</div>
+
+<!-- 组合示例：用户中心标签页 -->
+<div class="card">
+    <div class="card-body p0">
+        <div class="tabs">
+            <div class="tab active">个人资料</div>
+            <div class="tab">安全设置</div>
+            <div class="tab">通知偏好</div>
+        </div>
+        <div class="tab-content active p16">
+            <div class="mb16">
+                <label class="block mb8">用户名</label>
+                <input type="text" class="input" value="张三">
+            </div>
+            <div class="mb16">
+                <label class="block mb8">邮箱</label>
+                <input type="email" class="input" value="zhangsan@example.com">
+            </div>
+            <button class="btn bg-blue">保存</button>
+        </div>
+        <div class="tab-content p16">
+            <div class="mb16">
+                <label class="block mb8">当前密码</label>
+                <input type="password" class="input" placeholder="请输入当前密码">
+            </div>
+            <div class="mb16">
+                <label class="block mb8">新密码</label>
+                <input type="password" class="input" placeholder="请输入新密码">
+            </div>
+            <button class="btn bg-blue">修改密码</button>
+        </div>
+        <div class="tab-content p16">
+            <div class="mb16">
+                <label class="flex items-center gap8">
+                    <input type="checkbox" checked>
+                    <span>接收邮件通知</span>
+                </label>
+            </div>
+            <div class="mb16">
+                <label class="flex items-center gap8">
+                    <input type="checkbox">
+                    <span>接收短信通知</span>
+                </label>
+            </div>
+            <button class="btn bg-blue">保存设置</button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript 交互 -->
+<script>
+document.querySelectorAll('.tabs .tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+        const tabContainer = this.parentElement;
+        const contentContainer = tabContainer.nextElementSibling;
+        
+        // 移除所有 active 类
+        tabContainer.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        
+        // 找到对应的内容区域
+        const tabs = Array.from(tabContainer.querySelectorAll('.tab'));
+        const index = tabs.indexOf(this);
+        const contents = tabContainer.parentElement.querySelectorAll('.tab-content');
+        
+        contents.forEach(c => c.classList.remove('active'));
+        
+        // 添加 active 类
+        this.classList.add('active');
+        if (contents[index]) {
+            contents[index].classList.add('active');
+        }
+    });
+});
+</script>
